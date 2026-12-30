@@ -1,0 +1,11 @@
+.DS_Store
+/build/
+/out/
+*.o
+*.log
+__pycache__/
+*.pyc
+*.age
+*.seal
+*.key
+!tests/fixtures/*

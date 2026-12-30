@@ -1,0 +1,111 @@
+bloom-seal third-party notices
+================================
+
+The original bloom-seal source code is licensed under the Apache License,
+Version 2.0 (see LICENSE and NOTICE). The public test fixtures listed below
+remain under their respective upstream licenses and are included for testing
+only. All credentials in these fixtures are test-only public material and must
+never be used for real encryption.
+
+1. C2SP CCTV age test vectors
+-----------------------------
+Files: tests/fixtures/cctv/age/testdata/*, tests/fixtures/cctv/age/manifest.json,
+       and selected copies at the top level of tests/fixtures/
+Source: https://github.com/C2SP/CCTV/tree/main/age/testdata
+License: Zero-Clause BSD (0BSD), CC0 1.0, or Unlicense, at your choice.
+The full license text supplied with the corpus is in
+tests/fixtures/cctv/age/LICENSE. Copyright (c) 2022 The age Authors.
+
+2. filippo.io/hpke v0.4.0 testdata
+----------------------------------
+Files: tests/fixtures/kat/hpke_xwing_base.txt
+       tests/fixtures/kat/hpke_mlkem768_p256.txt
+Source: filippo.io/hpke v0.4.0 testdata/hpke-pq.json
+License: BSD-3-Clause
+
+Copyright 2009 The Go Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google LLC nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+3. Go age v1.4.0 test-vector generation
+---------------------------------------
+Files: tests/fixtures/kat/tagged_vectors.txt (Go age v1.4.0 tag package
+       wrap/unwrap stanzas generated for fixed public test seeds)
+Source: https://github.com/FiloSottile/age/tree/v1.4.0
+License: BSD-3-Clause
+
+Copyright 2019 The age Authors
+Copyright 2019 Google LLC
+Copyright 2022 Filippo Valsorda
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of the age project nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+4. IETF draft and C2SP specification test vectors
+-------------------------------------------------
+Files: tests/fixtures/kat/xwing_draft_a2.txt (draft-irtf-cfrg-concrete-hybrid-kems-02
+       Appendix A.2) and C2SP tagged-recipient example stanzas in
+       tests/fixtures/kat/tagged_vectors.txt.
+Source/provenance: see the header comments in each fixture file and README.md.
+These are public test vectors / specification examples; see the referenced
+IETF draft and C2SP specification updates for their terms.
+
+5. Locally generated native design vectors
+-------------------------------------------
+Files: tests/fixtures/native/seal_v1_vectors.json
+Generated for the unreviewed native format v1 design of bloom-seal; public
+deterministic test material only, not a product encryptor and not used by tests
+in bloom-seal 0.1.
+
+6. Cryptography dependency
+--------------------------
+bloom-seal links against OpenSSL (not bundled). OpenSSL is a separate project
+distributed under the Apache License 2.0; consult its distribution for its
+license and notices.

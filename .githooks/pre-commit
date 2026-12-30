@@ -1,0 +1,4 @@
+#!/bin/sh
+# Local pre-commit gate: build and run the test suite before every commit.
+set -eu
+exec make test

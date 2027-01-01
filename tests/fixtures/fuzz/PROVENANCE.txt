@@ -1,0 +1,30 @@
+bloom-seal fuzz seed corpus — public test-only material
+=======================================================
+
+These files are minimal, non-secret regression seeds replayed by
+`make fuzz-corpus` / `tests/test_fuzz_corpus.py` through every
+`tests/fuzz_*.cpp` target under AddressSanitizer + UndefinedBehaviorSanitizer.
+They are never used for real encryption and contain no real credentials.
+
+Provenance:
+- armor/seed/armor_{hybrid,scrypt,crlf,not_canonical}.bin and
+  stream/seed/stream_{three_chunks,last_chunk_full,no_final}.bin and
+  header/seed/age_scrypt.bin are unmodified copies of the public top-level
+  fixtures in tests/fixtures/ (selected C2SP CCTV age vectors, see
+  tests/fixtures/cctv/age/LICENSE and THIRD_PARTY_NOTICES item 1; 0BSD,
+  CC0-1.0 or Unlicense at your choice).
+- header/seed/age_{hybrid,legacy}.bin and stream/seed/age_{hybrid,legacy}.bin,
+  armor/seed/age_hybrid_armored.bin, native_*/seed/native_{xw,p256}*.bin,
+  sig/seed/*, archive/seed/plain_archive*.bin, recipient/seed/* and
+  encoding/seed/* were generated deterministically in scratch with the
+  test-only RNG seam (BLOOM_SEAL_TESTING + BLOOM_SEAL_TEST_LIBRARY; fixed
+  seed strings "bloom-seal/prompt12/fuzz-seed/...") from the scratch
+  generator bloom-seal-12/seedgen/gen_seeds.cpp. They are public
+  deterministic test material derived from the Apache-2.0 bloom-seal code
+  itself, not from any real identity or passphrase. The identities/passphrases
+  are throwaway deterministic test strings; do not use them to protect data.
+- recipient/seed/ssh_ed25519_public.txt is the public SSH test key line from
+  tests/unit.cpp (not a private key).
+- archive_fs/seed/*.bin, archive/seed/{bad_magic,zero_manifest}.bin and the
+  truncated *trunc* / zero_manifest seeds are hand-written malformed or
+  structure-describing byte strings authored for this repository (Apache-2.0).

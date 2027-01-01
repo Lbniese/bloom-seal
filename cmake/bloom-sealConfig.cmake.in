@@ -1,0 +1,24 @@
+@PACKAGE_INIT@
+
+# CMake package configuration for bloom-seal 0.1 (C ABI 1.0).
+# Exported targets:
+#   bloom_seal::bloom_seal         static library (product 0.1, C ABI 1.0)
+#   bloom_seal::bloom_seal_shared  shared library (when built, SOVERSION 1)
+# Convenience aliases with the package name are added below.
+
+include(CMakeFindDependencyMacro)
+# The static library links OpenSSL::Crypto in its public link interface; the
+# shared library links it privately. OpenSSL 3.5+ is required either way.
+find_dependency(OpenSSL 3.5 COMPONENTS Crypto)
+find_dependency(Threads)
+
+include("${CMAKE_CURRENT_LIST_DIR}/bloom-sealTargets.cmake")
+
+if(TARGET bloom_seal::bloom_seal AND NOT TARGET bloom-seal::bloom-seal)
+  add_library(bloom-seal::bloom-seal ALIAS bloom_seal::bloom_seal)
+endif()
+if(TARGET bloom_seal::bloom_seal_shared AND NOT TARGET bloom-seal::bloom-seal-shared)
+  add_library(bloom-seal::bloom-seal-shared ALIAS bloom_seal::bloom_seal_shared)
+endif()
+
+check_required_components(bloom-seal)

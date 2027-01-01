@@ -1,0 +1,185 @@
+bloom-seal third-party notices
+================================
+
+The original bloom-seal source code is licensed under the Apache License,
+Version 2.0 (see LICENSE and NOTICE). The public test fixtures listed below
+remain under their respective upstream licenses and are included for testing
+only. All credentials in these fixtures are test-only public material and must
+never be used for real encryption.
+
+1. C2SP CCTV age test vectors
+-----------------------------
+Files: tests/fixtures/cctv/age/testdata/*, tests/fixtures/cctv/age/manifest.json,
+       and selected copies at the top level of tests/fixtures/
+Source: https://github.com/C2SP/CCTV/tree/main/age/testdata
+License: Zero-Clause BSD (0BSD), CC0 1.0, or Unlicense, at your choice.
+The full license text supplied with the corpus is in
+tests/fixtures/cctv/age/LICENSE. Copyright (c) 2022 The age Authors.
+
+2. filippo.io/hpke v0.4.0 testdata
+----------------------------------
+Files: tests/fixtures/kat/hpke_xwing_base.txt
+       tests/fixtures/kat/hpke_mlkem768_p256.txt
+Source: filippo.io/hpke v0.4.0 testdata/hpke-pq.json
+License: BSD-3-Clause
+These are third-party supplementary test vectors, not official IETF draft vectors.
+No official draft-ietf-hpke-pq-05 Appendix vector exists for the exact
+MLKEM768-P256 + HKDF-SHA256 + ChaCha20Poly1305 tuple; the official suite-1 HPKE
+vector (Appendix A.5) and official B.1 MLKEM768-P256 KEM vectors are listed in
+section 4 below.
+
+Copyright 2009 The Go Authors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google LLC nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+3. Go age v1.4.0 test-vector generation
+---------------------------------------
+Files: tests/fixtures/kat/tagged_vectors.txt (Go age v1.4.0 tag package
+       wrap/unwrap stanzas generated for fixed public test seeds)
+Source: https://github.com/FiloSottile/age/tree/v1.4.0
+License: BSD-3-Clause
+
+Copyright 2019 The age Authors
+Copyright 2019 Google LLC
+Copyright 2022 Filippo Valsorda
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of the age project nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+4. IETF draft and C2SP specification test vectors
+-------------------------------------------------
+Files: tests/fixtures/kat/xwing_draft_a2.txt (draft-irtf-cfrg-concrete-hybrid-kems-04
+       Appendix B.2; the 10 vectors are identical to -02 Appendix A.2, and the
+       file name is kept for compatibility with tests/kat.cpp),
+       tests/fixtures/kat/concrete_hybrid_kems_04_b1.txt (draft-irtf-cfrg-concrete-hybrid-kems-04
+       Appendix B.1), tests/fixtures/kat/hpke_pq_05_a5.txt (draft-ietf-hpke-pq-05
+       Appendix A.5), and C2SP tagged-recipient example stanzas in
+       tests/fixtures/kat/tagged_vectors.txt.
+Source/provenance: see the header comments in each fixture file and README.md.
+These are public test vectors / specification examples; see the referenced
+IETF draft and C2SP specification updates for their terms.
+
+5. Locally generated native design vectors
+-------------------------------------------
+Files: tests/fixtures/native/seal_v1_vectors.json
+Generated for the unreviewed native format v1 design of bloom-seal (revision 1,
+2026-12-30); public deterministic test material only, not a product encryptor and
+not used by tests in bloom-seal 0.1. Native format remains UNREVIEWED, NOT
+IMPLEMENTED and ENCRYPTION DISABLED for production purposes.
+
+6. Public signature test vectors (Prompt 09)
+---------------------------------------------
+Files: tests/fixtures/sig/rfc8032_ed25519.json (Ed25519 TEST 1, 2, 3, 1024 from
+       RFC 8032 Section 7.1, https://www.rfc-editor.org/rfc/rfc8032#section-7.1),
+       tests/fixtures/sig/mldsa_acvp_siggen.json and
+       tests/fixtures/sig/mldsa_acvp_sigver.json (excerpts of public NIST ACVP
+       ML-DSA-sigGen-FIPS204 / ML-DSA-sigVer-FIPS204 vectors from
+       https://github.com/usnistgov/ACVP-Server, retrieved 2026-12-30; only
+       external, pure, empty-context ML-DSA-65 and ML-DSA-87 vectors are kept).
+These are public test-only vectors for the experimental detached signature
+layer; the fixture files carry provenance and retrieval date fields.
+
+IETF documents (RFC 8032, draft-ietf-hpke-pq-05, draft-irtf-cfrg-concrete-
+hybrid-kems-04, draft-connolly-cfrg-xwing-11): Copyright (c) IETF Trust and the
+persons identified as the document authors. All rights reserved. Subject to
+BCP 78 and the IETF Trust's Legal Provisions Relating to IETF Documents
+(https://trustee.ietf.org/license-info); code components are provided under
+the BSD-3-Clause license described there. Only short public test-vector
+excerpts are reproduced for testing.
+
+NIST ACVP-Server vectors: NIST-developed software is provided by NIST as a
+public service. You may use, copy, and distribute copies of the software in
+any medium, provided that you keep intact this entire notice. You may improve,
+modify, and create derivative works of the software or any portion of the
+software, and you may copy and distribute such modifications or works.
+Modified works should carry a notice stating that you changed the software and
+should note the date and nature of any such change. Please explicitly
+acknowledge the National Institute of Standards and Technology as the source
+of the software. NIST-developed software is expressly provided "AS IS." NIST
+MAKES NO WARRANTY OF ANY KIND, EXPRESS, IMPLIED, IN FACT, OR ARISING BY
+OPERATION OF LAW, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND DATA
+ACCURACY. NIST NEITHER REPRESENTS NOR WARRANTS THAT THE OPERATION OF THE
+SOFTWARE WILL BE UNINTERRUPTED OR ERROR-FREE, OR THAT ANY DEFECTS WILL BE
+CORRECTED. NIST DOES NOT WARRANT OR MAKE ANY REPRESENTATIONS REGARDING THE USE
+OF THE SOFTWARE OR THE RESULTS THEREOF, INCLUDING BUT NOT LIMITED TO THE
+CORRECTNESS, ACCURACY, RELIABILITY, OR USEFULNESS OF THE SOFTWARE. You are
+solely responsible for determining the appropriateness of using and
+distributing the software and you assume all risks associated with its use,
+including but not limited to the risks and costs of program errors, compliance
+with applicable laws, damage to or loss of data, programs or equipment, and
+the unavailability or interruption of operation. This software is not intended
+to be used in any situation where a failure could cause risk of injury or
+damage to property. The software developed by NIST employees is not subject to
+copyright protection within the United States.
+
+7. Cryptography dependency
+--------------------------
+bloom-seal links against OpenSSL (not bundled). OpenSSL is a separate project
+distributed under the Apache License 2.0; consult its distribution for its
+license and notices.
+
+8. Fuzz seed corpus (Prompt 12)
+------------------------------
+Files: tests/fixtures/fuzz/** (provenance in tests/fixtures/fuzz/PROVENANCE.txt).
+These are minimal public test-only regression seeds: unmodified copies of
+selected C2SP CCTV fixtures (item 1), deterministic test-only artifacts
+generated from the Apache-2.0 bloom-seal code with the internal test RNG seam,
+one public SSH test public-key line from tests/unit.cpp, and hand-written
+malformed/structured byte strings (Apache-2.0). No real credentials.
+
+9. Test-only Python packages (not redistributed)
+-----------------------------------------------
+The scratch test virtualenv used for the optional wire oracle test contains
+cryptography 51.0.1 (Apache-2.0 OR BSD-3-Clause), cffi 2.1.1 (MIT-0) and
+pycparser 3.12 (BSD-3-Clause). They are not part of the repository, build or
+source archive. Go age v1.4.0, age-plugin-batchpass v1.4.0 and filippo.io/hpke
+v0.4.0 testdata are test-only tools/vectors under BSD-3-Clause (items 2 and 3);
+see also sbom/bloom-seal-0.1.cdx.json.

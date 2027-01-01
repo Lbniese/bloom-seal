@@ -1,0 +1,526 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:7b76f628-f5a5-5bfb-9be2-8eb63e94d341",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-31T00:00:00Z",
+    "lifecycles": [
+      {
+        "phase": "build"
+      }
+    ],
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "scripts/sbom.py",
+          "version": "1",
+          "description": "Hand-built CycloneDX 1.5 generator/validator (no SBOM generator installed on the validation host)"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "bom-ref": "bloom-seal@0.1",
+      "name": "bloom-seal",
+      "version": "0.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:github/Lbniese/bloom-seal@0.1",
+      "description": "C++23 encryption engine, CLI and library implementing the wire-compatible bloom-seal v1 format, a native format v1, detached signatures and an encrypted archive container.",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/Lbniese/bloom-seal"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/Lbniese/bloom-seal"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:product-version",
+          "value": "0.1"
+        },
+        {
+          "name": "bloom-seal:c-abi-version",
+          "value": "1.0"
+        },
+        {
+          "name": "bloom-seal:maturity",
+          "value": "0.1 release (pre-1.0)"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "openssl",
+      "name": "OpenSSL",
+      "version": "4.1.1",
+      "scope": "required",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "description": "Cryptographic library (libcrypto) linked at build time as a system/Homebrew dependency; not bundled or redistributed by bloom-seal. Minimum supported version is 3.5; 4.1.1 is the tested pinned version.",
+      "purl": "pkg:generic/openssl@4.1.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://openssl-library.org/"
+        },
+        {
+          "type": "website",
+          "url": "https://github.com/openssl/openssl/releases/tag/openssl-4.1.1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "runtime dependency (not redistributed)"
+        },
+        {
+          "name": "bloom-seal:minimum-version",
+          "value": "3.5"
+        },
+        {
+          "name": "bloom-seal:tested-version",
+          "value": "4.1.1"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "go-age",
+      "name": "Go age",
+      "version": "v1.4.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Reference age CLI/keygen used only by the optional live interoperability suite (tests/test_interop.py) and as the generator of public tagged-recipient test vectors; not linked or redistributed.",
+      "purl": "pkg:golang/filippo.io/age@v1.4.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/FiloSottile/age/releases/tag/v1.4.0"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "application",
+      "bom-ref": "age-plugin-batchpass",
+      "name": "age-plugin-batchpass",
+      "version": "v1.4.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Go age plugin (cmd/age-plugin-batchpass in filippo.io/age v1.4.0) used only by optional plugin interoperability tests; not linked or redistributed.",
+      "purl": "pkg:golang/filippo.io/age@v1.4.0#cmd/age-plugin-batchpass",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/FiloSottile/age/tree/v1.4.0/cmd/age-plugin-batchpass"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "filippo-hpke-v040-testdata",
+      "name": "filippo.io/hpke testdata",
+      "version": "v0.4.0",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Supplementary public HPKE test vectors (tests/fixtures/kat/hpke_xwing_base.txt, hpke_mlkem768_p256.txt) derived from filippo.io/hpke v0.4.0 testdata/hpke-pq.json; test-only fixture data.",
+      "purl": "pkg:golang/filippo.io/hpke@v0.4.0",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/FiloSottile/hpke"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "c2sp-cctv-age-vectors",
+      "name": "C2SP CCTV age test vectors",
+      "version": "b88c4b206254ac543df240097e0f1fcc6a664821",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "0BSD OR CC0-1.0 OR Unlicense"
+        }
+      ],
+      "description": "Public age conformance corpus at tests/fixtures/cctv/age/ (147 vectors) and selected copies in tests/fixtures/; test-only fixture data.",
+      "purl": "pkg:github/C2SP/CCTV@b88c4b206254ac543df240097e0f1fcc6a664821",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/C2SP/CCTV/tree/main/age"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "ietf-draft-test-vectors",
+      "name": "IETF draft and C2SP specification test vectors",
+      "version": "draft-ietf-hpke-pq-05 / draft-irtf-cfrg-concrete-hybrid-kems-04 / draft-connolly-cfrg-xwing-11 / C2SP#402 (2026-12-30)",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "name": "IETF Trust Legal Provisions (BCP 78); code components BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Public specification KAT excerpts at tests/fixtures/kat/{hpke_pq_05_a5,concrete_hybrid_kems_04_b1,xwing_draft_a2,tagged_vectors}.txt; test-only fixture data under the IETF Trust Legal Provisions (BCP 78) and C2SP specification licenses.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://datatracker.ietf.org/doc/draft-ietf-hpke-pq/05/"
+        },
+        {
+          "type": "website",
+          "url": "https://datatracker.ietf.org/doc/draft-irtf-cfrg-concrete-hybrid-kems/04/"
+        },
+        {
+          "type": "website",
+          "url": "https://trustee.ietf.org/license-info"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "rfc8032-ed25519-test-vectors",
+      "name": "RFC 8032 Ed25519 test vectors",
+      "version": "RFC 8032 (2017-01)",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "name": "IETF Trust Legal Provisions (BCP 78); code components BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Public Ed25519 TEST 1/2/3/1024 vectors (tests/fixtures/sig/rfc8032_ed25519.json) excerpted from RFC 8032 Section 7.1; test-only fixture data.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://www.rfc-editor.org/rfc/rfc8032#section-7.1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "nist-acvp-mldsa-vectors",
+      "name": "NIST ACVP-Server ML-DSA test vectors",
+      "version": "ML-DSA-sigGen-FIPS204 / ML-DSA-sigVer-FIPS204 (retrieved 2026-12-30)",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "name": "NIST ACVP-Server License (NIST-developed software notice; public domain in the US)"
+          }
+        }
+      ],
+      "description": "Excerpts of public NIST ACVP ML-DSA-65/87 vectors (tests/fixtures/sig/mldsa_acvp_siggen.json, mldsa_acvp_sigver.json) from https://github.com/usnistgov/ACVP-Server; test-only fixture data.",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/usnistgov/ACVP-Server/tree/master/gen-val/json-files"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "bloom-seal-native-design-vectors",
+      "name": "bloom-seal native design vectors",
+      "version": "revision 1 (2026-12-30)",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "description": "Locally generated public deterministic design vectors for the experimental native format (tests/fixtures/native/seal_v1_vectors.json); original Apache-2.0 test material, test-only.",
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "data",
+      "bom-ref": "bloom-seal-fuzz-seed-corpus",
+      "name": "bloom-seal fuzz seed corpus",
+      "version": "prompt-12 (2026-12-31)",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "description": "Minimal public regression seeds under tests/fixtures/fuzz/ (deterministic test-only material derived from Apache-2.0 code plus unmodified copies of C2SP CCTV fixtures); see tests/fixtures/fuzz/PROVENANCE.txt. Test-only.",
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "python-cryptography",
+      "name": "pyca/cryptography",
+      "version": "51.0.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "expression": "Apache-2.0 OR BSD-3-Clause"
+        }
+      ],
+      "description": "Python cryptography package in the scratch test virtualenv; used only by the optional wire oracle test (tests/test_wire_oracle.py), not by `make test` or the build; not redistributed.",
+      "purl": "pkg:pypi/cryptography@51.0.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/pyca/cryptography"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "python-cffi",
+      "name": "cffi",
+      "version": "2.1.1",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT-0"
+          }
+        }
+      ],
+      "description": "Transitive dependency of python-cryptography in the scratch test virtualenv; test-only, not redistributed.",
+      "purl": "pkg:pypi/cffi@2.1.1",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://cffi.readthedocs.io/"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "python-pycparser",
+      "name": "pycparser",
+      "version": "3.12",
+      "scope": "optional",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ],
+      "description": "Transitive dependency of cffi/python-cryptography in the scratch test virtualenv; test-only, not redistributed.",
+      "purl": "pkg:pypi/pycparser@3.12",
+      "externalReferences": [
+        {
+          "type": "website",
+          "url": "https://github.com/eliben/pycparser"
+        }
+      ],
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "test-only / not linked into or shipped with bloom-seal binaries"
+        }
+      ]
+    },
+    {
+      "type": "platform",
+      "bom-ref": "ubuntu-2404-build-image",
+      "name": "Ubuntu 24.04 build/test container",
+      "version": "24.04 (bloom-seal-linux:24.04)",
+      "scope": "excluded",
+      "licenses": [
+        {
+          "license": {
+            "name": "Multiple open-source licenses (Ubuntu 24.04 base image components; not redistributed)"
+          }
+        }
+      ],
+      "description": "Local Docker image used only for Linux build/test validation (GCC 13.3, CMake 3.28, OpenSSL 4.1.1 at /opt/openssl). Not redistributed; its own components (glibc, GCC runtime, etc.) are not part of the bloom-seal archive.",
+      "properties": [
+        {
+          "name": "bloom-seal:distribution",
+          "value": "build/test environment only; not redistributed"
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "bloom-seal@0.1",
+      "dependsOn": [
+        "openssl",
+        "go-age",
+        "age-plugin-batchpass",
+        "filippo-hpke-v040-testdata",
+        "c2sp-cctv-age-vectors",
+        "ietf-draft-test-vectors",
+        "rfc8032-ed25519-test-vectors",
+        "nist-acvp-mldsa-vectors",
+        "bloom-seal-native-design-vectors",
+        "bloom-seal-fuzz-seed-corpus",
+        "python-cryptography",
+        "python-cffi",
+        "python-pycparser"
+      ]
+    },
+    {
+      "ref": "openssl",
+      "dependsOn": []
+    },
+    {
+      "ref": "go-age",
+      "dependsOn": []
+    },
+    {
+      "ref": "age-plugin-batchpass",
+      "dependsOn": []
+    },
+    {
+      "ref": "filippo-hpke-v040-testdata",
+      "dependsOn": []
+    },
+    {
+      "ref": "c2sp-cctv-age-vectors",
+      "dependsOn": []
+    },
+    {
+      "ref": "ietf-draft-test-vectors",
+      "dependsOn": []
+    },
+    {
+      "ref": "rfc8032-ed25519-test-vectors",
+      "dependsOn": []
+    },
+    {
+      "ref": "nist-acvp-mldsa-vectors",
+      "dependsOn": []
+    },
+    {
+      "ref": "bloom-seal-native-design-vectors",
+      "dependsOn": []
+    },
+    {
+      "ref": "bloom-seal-fuzz-seed-corpus",
+      "dependsOn": []
+    },
+    {
+      "ref": "python-cryptography",
+      "dependsOn": []
+    },
+    {
+      "ref": "python-cffi",
+      "dependsOn": []
+    },
+    {
+      "ref": "python-pycparser",
+      "dependsOn": []
+    },
+    {
+      "ref": "ubuntu-2404-build-image",
+      "dependsOn": []
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+.DS_Store
+/build/
+/out/
+*.o
+*.log
+__pycache__/
+*.pyc
+*.age
+*.seal
+*.key
+!tests/fixtures/*
+
+# Local example build outputs (bindings examples)
+/examples/rust/target/
+/examples/rust/Cargo.lock
+/examples/csharp/bin/
+/examples/csharp/obj/

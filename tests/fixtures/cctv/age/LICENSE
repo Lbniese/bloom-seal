@@ -1,0 +1,23 @@
+The files in testdata/ are the C2SP CCTV age test vectors from
+https://github.com/C2SP/CCTV/tree/main/age/testdata (pinned in manifest.json).
+They are public test vectors and contain test-only credentials; never use those
+credentials for real encryption.
+
+The upstream age/README.md states that the vectors in the testdata folder and
+the files in the age directory are available under the terms of the Zero-Clause
+BSD, CC0 1.0, or Unlicense license, to your choice.
+
+Zero-Clause BSD
+
+Copyright (c) 2022 The age Authors
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.

@@ -1,0 +1,17 @@
+[package]
+name = "bloom-seal-example"
+version = "0.1.0"
+edition = "2021"
+description = "Safe Rust FFI binding example for the bloom-seal stable C ABI (ABI 1.0, product 0.1)"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "bloom_seal_example"
+path = "src/lib.rs"
+
+[[bin]]
+name = "bloom-seal-rust-example"
+path = "src/main.rs"
+
+[dependencies]
